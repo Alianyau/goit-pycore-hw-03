@@ -2,12 +2,12 @@ import re
 
 def normalize_phone(phone_number):
     """Нормалізує телефонні номери до стандартного формату для SMS."""
-    cleaned_number = re.sub(r"[^\d+]", "", phone_number)
+    #Змінив вираз із r"^\d+" на r"\D"
+    cleaned_number = re.sub(r"\D", "", phone_number)
     
-    if cleaned_number.startswith("+380"):
-        return cleaned_number
-    elif cleaned_number.startswith("380"):
-        return "+" + cleaned_number
+    # Оскільки плюси тепер видалені, перевіряємо наявність коду,elif більше не актуальний
+    if cleaned_number.startswith("380"):
+        return "+" + cleaned_number  # Обов'язково повертаємо з плюсом!
     else:
         return "+38" + cleaned_number
 raw_numbers = [
